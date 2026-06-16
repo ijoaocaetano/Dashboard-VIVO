@@ -54,6 +54,3 @@ Os dados são carregados a partir do arquivo `dados.json` com JavaScript. Cada e
 
 Com base nisso, o sistema calcula os indicadores gerais, agrupa os atrasos por região e por transportadora, monta os gráficos e gera os rankings. As entregas com maior número de dias de atraso recebem destaque visual na tabela, assim como a região e a transportadora que aparecem em primeiro lugar no ranking.
 
-## Considerações Finais
-
-O projeto foi desenvolvido para atender aos requisitos do desafio proposto em sala de aula. Priorizamos a organização das informações, a clareza visual e a facilidade de interpretação dos dados, buscando uma solução funcional e adequada para o contexto do curso técnico em Desenvolvimento de Sistemas.
