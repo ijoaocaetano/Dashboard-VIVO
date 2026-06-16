@@ -1,0 +1,282 @@
+/* estilos gerais do dashboard */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F5F3F8;
+  color: #222222;
+  line-height: 1.5;
+}
+
+/* cabecalho roxo */
+.cabecalho {
+  background-color: #660099;
+  color: #ffffff;
+  padding: 24px 16px;
+}
+
+.cabecalho-conteudo {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.cabecalho h1 {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.cabecalho p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* area principal */
+.container-principal {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.secao {
+  margin-bottom: 28px;
+}
+
+.secao h2 {
+  color: #660099;
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+  border-left: 4px solid #A100FF;
+  padding-left: 10px;
+}
+
+/* cards de indicadores */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.card-indicador {
+  background: #ffffff;
+  border: 1px solid #E0D4F0;
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-indicador.destaque {
+  border-color: #7F2DBD;
+  background-color: #FAF7FD;
+}
+
+.card-titulo {
+  font-size: 0.85rem;
+  color: #555555;
+}
+
+.card-indicador strong {
+  font-size: 1.5rem;
+  color: #660099;
+}
+
+/* filtros */
+.filtros-linha {
+  background: #ffffff;
+  border: 1px solid #E0D4F0;
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.filtros-linha label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  min-width: 160px;
+}
+
+.filtros-linha select {
+  padding: 8px;
+  border: 1px solid #D5C4E8;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+#btn-limpar-filtros {
+  padding: 8px 16px;
+  background-color: #7F2DBD;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+#btn-limpar-filtros:hover {
+  background-color: #660099;
+}
+
+/* graficos */
+.graficos-linha {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card-grafico {
+  background: #ffffff;
+  border: 1px solid #E0D4F0;
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.card-grafico h3 {
+  font-size: 0.95rem;
+  color: #660099;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.card-grafico canvas {
+  max-height: 220px;
+}
+
+/* ranking */
+.ranking-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card-ranking {
+  background: #ffffff;
+  border: 1px solid #E0D4F0;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.card-ranking h3 {
+  font-size: 0.95rem;
+  color: #660099;
+  margin-bottom: 12px;
+}
+
+.card-ranking ol {
+  padding-left: 22px;
+}
+
+.card-ranking li {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+/* destaque para o pior item do ranking */
+.item-critico {
+  color: #660099;
+  font-weight: bold;
+  background-color: #F3E8FF;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* tabela */
+.tabela-wrapper {
+  background: #ffffff;
+  border: 1px solid #E0D4F0;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead {
+  background-color: #660099;
+  color: #ffffff;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #E8DFF5;
+}
+
+tbody tr:hover {
+  background-color: #FAF7FD;
+}
+
+/* linha com atraso grave (7 dias ou mais) */
+.linha-grave {
+  background-color: #FFF0F0;
+  border-left: 4px solid #A100FF;
+}
+
+.linha-grave td {
+  font-weight: bold;
+}
+
+/* linha com atraso medio */
+.linha-media {
+  background-color: #FFF8E6;
+}
+
+.badge-atraso {
+  display: inline-block;
+  background-color: #660099;
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+
+/* rodape */
+.rodape {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.8rem;
+  color: #666666;
+  border-top: 1px solid #E0D4F0;
+}
+
+/* responsivo para tablet */
+@media (max-width: 900px) {
+  .indicadores {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .graficos-linha {
+    grid-template-columns: 1fr;
+  }
+
+  .ranking-linha {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* responsivo para celular */
+@media (max-width: 500px) {
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros-linha label {
+    width: 100%;
+  }
+
+  .cabecalho h1 {
+    font-size: 1.3rem;
+  }
+}

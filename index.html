@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Logístico - Controle de Entregas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <h1>Dashboard Logístico</h1>
+      <p>Acompanhamento de entregas e identificação de atrasos nas transportadoras parceiras.</p>
+    </div>
+  </header>
+
+  <main class="container-principal">
+
+    <!-- cards com os indicadores principais -->
+    <section class="secao indicadores">
+      <div class="card-indicador">
+        <span class="card-titulo">Total de entregas</span>
+        <strong id="total-entregas">0</strong>
+      </div>
+      <div class="card-indicador">
+        <span class="card-titulo">Entregas atrasadas</span>
+        <strong id="total-atrasadas">0</strong>
+      </div>
+      <div class="card-indicador">
+        <span class="card-titulo">Percentual de atraso</span>
+        <strong id="percentual-atraso">0%</strong>
+      </div>
+      <div class="card-indicador destaque">
+        <span class="card-titulo">Região com mais atrasos</span>
+        <strong id="regiao-critica">-</strong>
+      </div>
+    </section>
+
+    <!-- filtros para consulta -->
+    <section class="secao filtros">
+      <h2>Filtros</h2>
+      <div class="filtros-linha">
+        <label>
+          Região
+          <select id="filtro-regiao">
+            <option value="todas">Todas</option>
+          </select>
+        </label>
+        <label>
+          Transportadora
+          <select id="filtro-transportadora">
+            <option value="todas">Todas</option>
+          </select>
+        </label>
+        <label>
+          Status
+          <select id="filtro-status">
+            <option value="todos">Todos</option>
+            <option value="atrasada">Atrasada</option>
+            <option value="no-prazo">No prazo</option>
+          </select>
+        </label>
+        <button type="button" id="btn-limpar-filtros">Limpar filtros</button>
+      </div>
+    </section>
+
+    <!-- graficos -->
+    <section class="secao graficos">
+      <h2>Gráficos</h2>
+      <div class="graficos-linha">
+        <div class="card-grafico">
+          <h3>Atrasos por região</h3>
+          <canvas id="grafico-regiao"></canvas>
+        </div>
+        <div class="card-grafico">
+          <h3>Comparação entre transportadoras</h3>
+          <canvas id="grafico-transportadora"></canvas>
+        </div>
+        <div class="card-grafico">
+          <h3>No prazo x atrasadas</h3>
+          <canvas id="grafico-status"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ranking das regioes e transportadoras com problema -->
+    <section class="secao ranking">
+      <h2>Ranking de problemas</h2>
+      <div class="ranking-linha">
+        <div class="card-ranking">
+          <h3>Regiões mais críticas</h3>
+          <ol id="lista-regioes"></ol>
+        </div>
+        <div class="card-ranking">
+          <h3>Transportadoras com mais atrasos</h3>
+          <ol id="lista-transportadoras"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- tabela só com entregas atrasadas -->
+    <section class="secao tabela-secao">
+      <h2>Entregas atrasadas</h2>
+      <div class="tabela-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Região</th>
+              <th>Transportadora</th>
+              <th>Data prevista</th>
+              <th>Dias de atraso</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>TheSixJava | Desafio dos Dados - 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
